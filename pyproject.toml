@@ -1,0 +1,26 @@
+# Konfigurasi proyek yang dibaca PDM.
+[project]
+name = "uap-airline-satisfaction"
+version = "0.1.0"
+description = "Prediksi kepuasan penumpang pesawat (klasifikasi biner)"
+# Dikunci ke 3.12 agar laptop dan server deploy memakai versi Python yang sama.
+requires-python = "==3.12.*"
+dependencies = [
+    "tensorflow-cpu>=2.21,<2.23",  # MLP dan ResNet (Windows native hanya CPU)
+    "numpy",                       # operasi array
+    "pandas",                      # membaca dan mengolah CSV
+    "scikit-learn",                # split, imputasi, scaling, encoding, metrik
+    "xgboost-cpu",                 # model pembanding, tanpa pustaka GPU
+    "matplotlib",                  # grafik
+    "seaborn",                     # heatmap confusion matrix dan korelasi
+    "joblib",                      # menyimpan preprocessor
+    "streamlit",                   # aplikasi web
+]
+
+# Hanya untuk notebook di laptop, tidak dibutuhkan server.
+[dependency-groups]
+dev = ["ipykernel"]
+
+[tool.pdm]
+# Proyek ini aplikasi, bukan library yang akan dipublikasikan.
+distribution = false
